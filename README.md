@@ -35,11 +35,12 @@ Jalankan ulang setelah menambah/mengubah class Tailwind di `index.html`, `404.ht
 
 Repo GitHub: `mogodev-id/www.mogodev.web.id` (branch `main`).
 
-Push ke `main` akan otomatis build Tailwind dan deploy ke Worker `mogodev` lewat GitHub Actions. Perlu secret repo:
+File `.github/workflows/deploy.yml` menyediakan auto-deploy: setiap push ke `main` akan build Tailwind dan deploy ke Worker `mogodev`. Untuk mengaktifkannya:
 
-- `CLOUDFLARE_API_TOKEN` — Cloudflare API token dengan permission **Workers Scripts: Edit** pada akun `fb2450b1...`.
+1. Agent/pemilik perlu scope OAuth GitHub `workflow` (`gh auth refresh -h github.com -s workflow`) agar file workflow bisa ter-push.
+2. Tambahkan secret repo `CLOUDFLARE_API_TOKEN` (permission **Workers Scripts: Edit**, akun `fb2450b1...`).
 
-Deploy manual:
+Deploy manual (tanpa GitHub Actions):
 
 ```bash
 wrangler deploy

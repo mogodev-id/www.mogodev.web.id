@@ -121,7 +121,7 @@ function initLatestArticles() {
             title: 'Mudah Membuat Desain Grafis dengan DesignCap',
             url: SITE_CONFIG.blogUrl + '/2021/12/designcap.html',
             date: '31 Des 2021',
-            excerpt: 'Tips menghasilkan materi pemasaran yang profesional tanpa perlu keahlian desain mendalam.'
+            excerpt: 'Pernahkah Anda membuat desain untuk poster, infografis, logo dan sebagainya? Simak panduan cepatnya.'
         }
     ];
 
@@ -160,14 +160,23 @@ function initLatestArticles() {
             const articles = entries.slice(0, 3).map((entry) => {
                 const links = entry.link || [];
                 const alternate = links.find((link) => link.rel === 'alternate');
-                const rawSummary = (entry.summary && entry.summary['$t']) || '';
+                const title = (entry.title && entry.title['$t']) || 'Artikel Mogodev';
+                const rawSummary = (entry.summary && entry.summary['$t'])
+                    || (entry.content && entry.content['$t'])
+                    || '';
+                let excerpt = rawSummary
+                    .replace(/<[^>]*>/g, ' ')
+                    .replace(/&nbsp;/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (excerpt.startsWith(title)) excerpt = excerpt.slice(title.length).trim();
                 return {
-                    title: (entry.title && entry.title['$t']) || 'Artikel Mogodev',
+                    title: title,
                     url: alternate ? alternate.href : SITE_CONFIG.blogUrl,
                     date: entry.published && entry.published['$t']
                         ? new Date(entry.published['$t']).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
                         : 'Artikel',
-                    excerpt: rawSummary.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 125) || 'Baca publikasi riset terbaru dari Mogodev.'
+                    excerpt: excerpt.slice(0, 140) || 'Baca publikasi riset terbaru dari Mogodev.'
                 };
             });
             renderCards(articles);
