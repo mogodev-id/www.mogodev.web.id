@@ -3,6 +3,8 @@ const SITE_CONFIG = {
     waNumber: '6281261089777',
     contactEmail: 'info@mogodev.web.id',
     blogUrl: 'https://blog.mogodev.web.id',
+    // Isi dengan URL kalender booking (mis. Cal.com) untuk menampilkan tombol jadwal
+    bookingUrl: '',
     // Blogger JSONP feed - berfungsi lintas domain tanpa proxy
     blogFeed: 'https://blog.mogodev.web.id/feeds/posts/default?alt=json-in-script&callback=mogodevRenderFeed&max-results=3',
     // Isi dengan Measurement ID GA4 Anda untuk mengaktifkan analytics
@@ -15,8 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbarShadow();
     initTheme();
     initLatestArticles();
+    initBooking();
     initAnalytics();
 });
+
+/* ---------- Booking konsultasi (opsional) ---------- */
+function initBooking() {
+    const btn = document.getElementById('booking-button');
+    if (!btn || !SITE_CONFIG.bookingUrl) return;
+    btn.href = SITE_CONFIG.bookingUrl;
+    btn.classList.remove('hidden');
+}
 
 /* ---------- Utilitas ---------- */
 function setCurrentYear() {
