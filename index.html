@@ -6,15 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Penelitian, analisis, dan strategi independen tentang digital marketing, media sosial, e-commerce, SEO, dan teknologi untuk mengakselerasi pertumbuhan bisnis Anda.">
     <title>Mogodev - Digital Marketing & Technology Research</title>
+    <link rel="canonical" href="https://www.mogodev.web.id/">
+    <meta name="theme-color" content="#0f172a">
 
     <!-- OpenGraph Meta Tags -->
     <meta property="og:title" content="Mogodev - Digital Marketing & Technology Research" />
     <meta property="og:description"
         content="Penelitian, analisis, dan strategi independen tentang digital marketing, media sosial, e-commerce, SEO, dan teknologi untuk mengakselerasi pertumbuhan bisnis Anda." />
-    <meta property="og:image" content="https://mogodev.web.id/og-image.webp" />
-    <meta property="og:url" content="https://mogodev.web.id" />
-    <meta property="og:logo" content="/logo.webp" />
+    <meta property="og:image" content="https://www.mogodev.web.id/og-image.webp" />
+    <meta property="og:url" content="https://www.mogodev.web.id/" />
+    <meta property="og:logo" content="https://www.mogodev.web.id/logo.webp" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mogodev - Digital Marketing & Technology Research" />
+    <meta name="twitter:description" content="Riset independen, analisis, dan strategi digital marketing, SEO, dan teknologi untuk bisnis Anda." />
+    <meta name="twitter:image" content="https://www.mogodev.web.id/og-image.webp" />
 
     <!-- Google AdSense Tag -->
     <meta name="google-adsense-account" content="ca-pub-0267348501737204">
@@ -22,31 +31,62 @@
     <!-- Favicon -->
     <link rel="icon" href="/logo.webp" type="image/webp" />
 
-    <!-- Preconnect to external domains for faster DNS/TLS -->
+    <!-- Preconnect & preload font utama -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preconnect" href="https://unpkg.com">
-    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/styles.css?v=2">
+    <!-- CSS statis (hasil build Tailwind, tanpa runtime CDN) -->
+    <link rel="stylesheet" href="/styles.css?v=3">
+    <link rel="stylesheet" href="/tailwind.css?v=3">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Custom JS (Config & Logic) -->
-    <script src="/scripts.js?v=2"></script>
+    <!-- Logika aplikasi -->
+    <script src="/scripts.js?v=3"></script>
 
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <!-- Lucide Icons (Deferred to prevent render blocking) -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "Mogodev",
+                "legalName": "PT Mogodev Digital Indonesia",
+                "url": "https://www.mogodev.web.id/",
+                "logo": "https://www.mogodev.web.id/logo.webp",
+                "email": "info@mogodev.web.id",
+                "foundingDate": "2018",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Jakarta Pusat",
+                    "addressCountry": "ID"
+                },
+                "sameAs": [
+                    "https://www.facebook.com/mogodev",
+                    "https://twitter.com/mogodev",
+                    "https://t.me/s/mogodev",
+                    "https://www.linkedin.com/company/mogodev/",
+                    "https://pinterest.com/mogodev/"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "name": "Mogodev",
+                "url": "https://www.mogodev.web.id/",
+                "inLanguage": "id"
+            }
+        ]
+    }
+    </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased pb-20 lg:pb-0">
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 transition-all duration-300 bg-white border-b border-gray-100" id="navbar">
@@ -65,23 +105,31 @@
                         Kami</a>
                     <a href="#layanan" title="Layanan Kami"
                         class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Layanan</a>
+                    <a href="#riset" title="Riset & Publikasi"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Riset</a>
                     <a href="#klien" title="Klien dan Partner"
                         class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">Klien &
                         Partner</a>
+                    <a href="#faq" title="Pertanyaan Umum"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">FAQ</a>
                     <a href="https://blog.mogodev.web.id" title="Blog Mogodev" target="_blank" rel="noopener noreferrer"
                         class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors flex items-center gap-1">Blog
-                        <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                        <svg class="w-3 h-3" aria-hidden="true"><use href="/icons/sprite.svg#external-link"></use></svg></a>
                 </div>
 
                 <!-- CTA Button & Socials -->
                 <div class="hidden lg:flex items-center space-x-4">
+                    <button id="theme-toggle" data-theme-toggle type="button" aria-label="Aktifkan tema gelap" title="Tema gelap"
+                        class="p-2 rounded-full text-slate-600 hover:text-brand-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 focus:outline-none transition-colors">
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#moon"></use></svg>
+                    </button>
                     <!-- Social Media Dropdown -->
                     <div class="relative group h-20 flex items-center">
                         <button
                             class="flex items-center gap-1 text-sm font-medium text-slate-600 group-hover:text-brand-600 transition-colors focus:outline-none">
                             Ikuti Kami
-                            <i data-lucide="chevron-down"
-                                class="w-4 h-4 transition-transform duration-300 group-hover:-rotate-180"></i>
+                            <svg
+                                class="w-4 h-4 transition-transform duration-300 group-hover:-rotate-180" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
                         </button>
                         <!-- Dropdown Menu -->
                         <div
@@ -90,46 +138,46 @@
                                 <a href="https://www.facebook.com/mogodev" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/facebook') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/facebook') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/facebook.svg') center/contain no-repeat; mask: url('/icons/facebook.svg') center/contain no-repeat;"></span>
                                     Facebook
                                 </a>
                                 <a href="https://twitter.com/mogodev" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/x') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/x') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/x.svg') center/contain no-repeat; mask: url('/icons/x.svg') center/contain no-repeat;"></span>
                                     X (Twitter)
                                 </a>
                                 <a href="https://t.me/s/mogodev" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/telegram') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/telegram') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/telegram.svg') center/contain no-repeat; mask: url('/icons/telegram.svg') center/contain no-repeat;"></span>
                                     Telegram
                                 </a>
                                 <a href="https://www.google.com/preferences/source?q=https://www.mogodev.web.id"
                                     target="_blank" rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/googlenews') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/googlenews') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/googlenews.svg') center/contain no-repeat; mask: url('/icons/googlenews.svg') center/contain no-repeat;"></span>
                                     Google News
                                 </a>
                                 <a href="https://www.linkedin.com/company/mogodev/" target="_blank"
                                     rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://icons.getbootstrap.com/assets/icons/linkedin.svg') center/contain no-repeat; mask: url('https://icons.getbootstrap.com/assets/icons/linkedin.svg') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/linkedin.svg') center/contain no-repeat; mask: url('/icons/linkedin.svg') center/contain no-repeat;"></span>
                                     LinkedIn
                                 </a>
                                 <a href="https://pinterest.com/mogodev/" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/pinterest') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/pinterest') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/pinterest.svg') center/contain no-repeat; mask: url('/icons/pinterest.svg') center/contain no-repeat;"></span>
                                     Pinterest
                                 </a>
                                 <a href="https://api.whatsapp.com/send?phone=6281261089777" target="_blank"
                                     rel="noopener noreferrer"
                                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition-colors">
                                     <span class="inline-block w-[18px] h-[18px] bg-current"
-                                        style="-webkit-mask: url('https://cdn.simpleicons.org/whatsapp') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/whatsapp') center/contain no-repeat;"></span>
+                                        style="-webkit-mask: url('/icons/whatsapp.svg') center/contain no-repeat; mask: url('/icons/whatsapp.svg') center/contain no-repeat;"></span>
                                     WhatsApp
                                 </a>
                             </div>
@@ -143,9 +191,13 @@
                 </div>
 
                 <!-- Mobile menu button -->
-                <div class="lg:hidden flex items-center">
+                <div class="lg:hidden flex items-center space-x-1">
+                    <button type="button" data-theme-toggle aria-label="Aktifkan tema gelap" title="Tema gelap"
+                        class="text-slate-600 hover:text-brand-600 focus:outline-none p-2">
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#moon"></use></svg>
+                    </button>
                     <button id="mobile-menu-btn" aria-label="Menu navigasi" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
+                        <svg class="w-6 h-6" aria-hidden="true"><use href="/icons/sprite.svg#menu"></use></svg>
                     </button>
                 </div>
             </div>
@@ -161,12 +213,17 @@
                     Kami</a>
                 <a href="#layanan" title="Layanan Kami"
                     class="block px-3 py-3 text-base font-medium text-slate-600 hover:bg-slate-50 rounded-lg">Layanan</a>
+                <a href="#riset" title="Riset & Publikasi"
+                    class="block px-3 py-3 text-base font-medium text-slate-600 hover:bg-slate-50 rounded-lg">Riset &
+                    Publikasi</a>
                 <a href="#klien" title="Klien dan Partner"
                     class="block px-3 py-3 text-base font-medium text-slate-600 hover:bg-slate-50 rounded-lg">Klien &
                     Partner</a>
+                <a href="#faq" title="Pertanyaan Umum"
+                    class="block px-3 py-3 text-base font-medium text-slate-600 hover:bg-slate-50 rounded-lg">FAQ</a>
                 <a href="https://blog.mogodev.web.id" title="Blog Mogodev" target="_blank" rel="noopener noreferrer"
                     class="flex justify-between items-center px-3 py-3 text-base font-medium text-slate-600 hover:bg-slate-50 rounded-lg">Blog
-                    <i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#external-link"></use></svg></a>
                 <div class="mt-4 pt-4 border-t border-gray-100">
                     <div class="flex flex-wrap justify-center items-center gap-3 text-slate-400 mb-6 mt-2 px-4">
                         <a href="https://www.facebook.com/mogodev" title="Facebook" target="_blank"
@@ -174,47 +231,47 @@
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="Facebook">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/facebook') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/facebook') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/facebook.svg') center/contain no-repeat; mask: url('/icons/facebook.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://twitter.com/mogodev" title="X" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="X">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/x') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/x') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/x.svg') center/contain no-repeat; mask: url('/icons/x.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://t.me/s/mogodev" title="Telegram" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="Telegram">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/telegram') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/telegram') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/telegram.svg') center/contain no-repeat; mask: url('/icons/telegram.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://www.google.com/preferences/source?q=https://www.mogodev.web.id"
                             title="Google News" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="Google News">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/googlenews') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/googlenews') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/googlenews.svg') center/contain no-repeat; mask: url('/icons/googlenews.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://www.linkedin.com/company/mogodev/" title="LinkedIn" target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="LinkedIn">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://icons.getbootstrap.com/assets/icons/linkedin.svg') center/contain no-repeat; mask: url('https://icons.getbootstrap.com/assets/icons/linkedin.svg') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/linkedin.svg') center/contain no-repeat; mask: url('/icons/linkedin.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://pinterest.com/mogodev/" title="Pinterest" target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="Pinterest">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/pinterest') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/pinterest') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/pinterest.svg') center/contain no-repeat; mask: url('/icons/pinterest.svg') center/contain no-repeat;"></span>
                         </a>
                         <a href="https://api.whatsapp.com/send?phone=6281261089777" title="WhatsApp" target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-8 h-8 hover:text-brand-600 transition-colors"
                             aria-label="WhatsApp">
                             <span class="inline-block w-5 h-5 bg-current"
-                                style="-webkit-mask: url('https://cdn.simpleicons.org/whatsapp') center/contain no-repeat; mask: url('https://cdn.simpleicons.org/whatsapp') center/contain no-repeat;"></span>
+                                style="-webkit-mask: url('/icons/whatsapp.svg') center/contain no-repeat; mask: url('/icons/whatsapp.svg') center/contain no-repeat;"></span>
                         </a>
                     </div>
                     <a href="#kontak" title="Konsultasi Gratis"
@@ -291,7 +348,7 @@
                     <div class="space-y-4 mb-8">
                         <div class="flex items-start gap-3">
                             <div class="mt-1 bg-green-100 p-1 rounded-full text-green-600">
-                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                                <svg class="w-4 h-4 text-green-600" aria-hidden="true"><use href="/icons/sprite.svg#check"></use></svg>
                             </div>
                             <div>
                                 <h3 class="font-semibold text-slate-900">Riset Independen & Objektif</h3>
@@ -301,7 +358,7 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <div class="mt-1 bg-green-100 p-1 rounded-full text-green-600">
-                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                                <svg class="w-4 h-4 text-green-600" aria-hidden="true"><use href="/icons/sprite.svg#check"></use></svg>
                             </div>
                             <div>
                                 <h3 class="font-semibold text-slate-900">Spesialis Digital Marketing & SEO</h3>
@@ -310,7 +367,7 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <div class="mt-1 bg-green-100 p-1 rounded-full text-green-600">
-                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                                <svg class="w-4 h-4 text-green-600" aria-hidden="true"><use href="/icons/sprite.svg#check"></use></svg>
                             </div>
                             <div>
                                 <h3 class="font-semibold text-slate-900">Legalitas Terjamin</h3>
@@ -332,7 +389,7 @@
                             <div class="mockup-dot bg-yellow-500"></div>
                             <div class="mockup-dot bg-green-500"></div>
                             <div class="ml-4 text-xs text-slate-400 flex items-center gap-2">
-                                <i data-lucide="lock" class="w-3 h-3"></i> mogodev-analytics.json
+                                <svg class="w-3 h-3" aria-hidden="true"><use href="/icons/sprite.svg#lock"></use></svg> mogodev-analytics.json
                             </div>
                         </div>
                         <div class="p-6 text-slate-300">
@@ -364,6 +421,28 @@
         </div>
     </section>
 
+    <!-- Ringkasan Angka / Social Proof -->
+    <section class="py-12 bg-white border-y border-gray-100" aria-label="Ringkasan Mogodev">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl md:text-4xl font-bold text-brand-600 font-ubuntu">2018</div>
+                <p class="mt-1 text-sm text-slate-500">Sejak tahun riset pertama</p>
+            </div>
+            <div>
+                <div class="text-3xl md:text-4xl font-bold text-brand-600 font-ubuntu">6</div>
+                <p class="mt-1 text-sm text-slate-500">Lini layanan utama</p>
+            </div>
+            <div>
+                <div class="text-3xl md:text-4xl font-bold text-brand-600 font-ubuntu"><span id="artikel-count">60</span>+</div>
+                <p class="mt-1 text-sm text-slate-500">Artikel & publikasi riset</p>
+            </div>
+            <div>
+                <div class="text-3xl md:text-4xl font-bold text-brand-600 font-ubuntu">100%</div>
+                <p class="mt-1 text-sm text-slate-500">Riset independen & objektif</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Layanan Section (Comprehensive Services) -->
     <section id="layanan" class="scroll-mt-20 py-24 bg-gradient-to-b from-slate-100 to-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -380,18 +459,18 @@
                 <div
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div class="w-11 h-11 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#code-2"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Riset & Pemasaran Digital</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Analisis mendalam tentang tren pasar, perilaku
                         konsumen, dan strategi pemasaran digital yang efektif di berbagai platform.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>Strategi Media Sosial</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Riset Pemasaran Konten</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Analitik Kampanye</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Strategi Media Sosial</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Riset Pemasaran Konten</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Analitik Kampanye</li>
                     </ul>
                 </div>
 
@@ -400,18 +479,18 @@
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div
                         class="w-11 h-11 bg-violet-100 text-violet-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#smartphone"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Jasa SEO Expert</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Optimasi website terstruktur agar mudah ditemukan di
                         Google. Tingkatkan trafik organik dan konversi penjualan bisnis Anda.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>SEO On-Page & Off-Page</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Audit SEO Teknis</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Riset Kata Kunci</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>SEO On-Page & Off-Page</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Audit SEO Teknis</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Riset Kata Kunci</li>
                     </ul>
                 </div>
 
@@ -419,18 +498,18 @@
                 <div
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div class="w-11 h-11 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="cloud" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#cloud"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Pengembangan Teknologi</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Saran dan implementasi teknologi web, mobile, dan
                         e-commerce untuk membangun ekosistem digital yang tangguh.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>Pengembangan Platform E-commerce</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Strategi Web & Aplikasi Mobile</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Konsultasi UI/UX</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Pengembangan Platform E-commerce</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Strategi Web & Aplikasi Mobile</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Konsultasi UI/UX</li>
                     </ul>
                 </div>
 
@@ -438,18 +517,18 @@
                 <div
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div class="w-11 h-11 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#pen-tool"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Pengembangan Website</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Pembuatan website profesional yang cepat, responsif,
                         dan siap mendukung pertumbuhan bisnis Anda.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>Desain Responsif</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Optimasi Kecepatan Halaman</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Integrasi CMS & Analitik</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Desain Responsif</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Optimasi Kecepatan Halaman</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Integrasi CMS & Analitik</li>
                     </ul>
                 </div>
 
@@ -458,18 +537,18 @@
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div
                         class="w-11 h-11 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#lightbulb"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Konsultasi IT</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Pendampingan strategis untuk memilih teknologi tepat
                         guna dan mengoptimalkan proses bisnis Anda.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>Strategi Digital</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Optimasi Proses</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Asesmen Teknologi</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Strategi Digital</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Optimasi Proses</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Asesmen Teknologi</li>
                     </ul>
                 </div>
 
@@ -478,18 +557,18 @@
                     class="bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                     <div
                         class="w-11 h-11 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center mb-5">
-                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                        <svg class="w-5 h-5" aria-hidden="true"><use href="/icons/sprite.svg#headphones"></use></svg>
                     </div>
                     <h4 class="text-2xl font-semibold text-slate-900 mb-3">Dukungan & Pemeliharaan</h4>
                     <p class="text-slate-600 mb-5 leading-relaxed">Layanan dukungan berkelanjutan untuk menjaga
                         performa, keamanan, dan stabilitas sistem Anda.</p>
                     <ul class="space-y-2.5 text-slate-600 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-sky-500 shrink-0"></i>Dukungan 24/7</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-violet-500 shrink-0"></i>Pembaruan Berkala</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
-                                class="w-4 h-4 text-amber-500 shrink-0"></i>Pemantauan Performa</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-sky-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Dukungan 24/7</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-violet-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Pembaruan Berkala</li>
+                        <li class="flex items-center gap-2"><svg
+                                class="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true"><use href="/icons/sprite.svg#check-circle-2"></use></svg>Pemantauan Performa</li>
                     </ul>
                 </div>
 
@@ -503,24 +582,114 @@
             <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-8">Dipercaya Oleh Berbagai
                 Bisnis</h4>
             <div class="flex flex-wrap justify-center items-center gap-10 md:gap-16">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg"
+                <img src="/logos/kemenag.svg"
                     alt="Kementerian Agama" title="Kementerian Agama" loading="lazy" width="64" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Seal_of_the_Ministry_of_Internal_Affairs_of_the_Republic_of_Indonesia_%282020_version%29.svg"
+                <img src="/logos/kemendagri.svg"
                     alt="Kementerian Dalam Negeri" title="Kementerian Dalam Negeri" loading="lazy" width="64" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/3/3c/Auto2000logo.png/120px-Auto2000logo.png" alt="Auto2000"
+                <img src="/logos/auto2000.png" alt="Auto2000"
                     title="Auto2000" loading="lazy" width="120" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
                 <img src="/tedxbatangarau.webp" alt="TEDxBatangArau" title="TEDxBatangArau" loading="lazy" width="64" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Logo_Unand_PTNBH.png/250px-Logo_Unand_PTNBH.png"
+                <img src="/logos/unand.png"
                     alt="Universitas Andalas" title="Universitas Andalas" loading="lazy" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
-                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/2/22/LOGO-UDN-PNG.png/330px-LOGO-UDN-PNG.png"
+                <img src="/logos/udn.png"
                     alt="Universitas Darunnajah" title="Universitas Darunnajah" loading="lazy" height="64"
                     class="h-16 w-auto object-contain opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300">
                 <span class="text-slate-500 font-medium whitespace-nowrap">dan Banyak Lainnya</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Riset & Publikasi Terbaru (diambil otomatis dari Blogger) -->
+    <section id="riset" class="scroll-mt-20 py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2">Riset & Publikasi</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Wawasan Terbaru dari Mogodev</h3>
+                <p class="text-lg text-slate-600">Publikasi pilihan seputar digital marketing, SEO, teknologi, dan strategi bisnis dari blog Mogodev.</p>
+            </div>
+
+            <div id="riset-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Konten fallback (ditimpa oleh artikel terbaru bila feed Blogger tersedia) -->
+                <article class="flex flex-col bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="text-lg font-semibold text-slate-900 mb-2">Memanfaatkan Influencer dalam Strategi Pemasaran Afiliasi</h4>
+                    <p class="text-sm text-slate-600 mb-5 flex-grow">Strategi memilih dan bekerja sama dengan influencer untuk kampanye afiliasi yang efektif.</p>
+                    <a href="https://blog.mogodev.web.id/2023/03/memanfaatkan-influencer-dalam-strategi-pemasaran-afiliasi.html"
+                        target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-600">Baca artikel →</a>
+                </article>
+                <article class="flex flex-col bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="text-lg font-semibold text-slate-900 mb-2">Mudah Membuat Logo dengan DesignEvo</h4>
+                    <p class="text-sm text-slate-600 mb-5 flex-grow">Panduan praktis membuat identitas visual brand menggunakan tools desain online.</p>
+                    <a href="https://blog.mogodev.web.id/2022/01/designevo.html" target="_blank" rel="noopener noreferrer"
+                        class="text-sm font-semibold text-brand-600">Baca artikel →</a>
+                </article>
+                <article class="flex flex-col bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <h4 class="text-lg font-semibold text-slate-900 mb-2">Mudah Membuat Desain Grafis dengan DesignCap</h4>
+                    <p class="text-sm text-slate-600 mb-5 flex-grow">Tips menghasilkan materi pemasaran profesional tanpa keahlian desain mendalam.</p>
+                    <a href="https://blog.mogodev.web.id/2021/12/designcap.html" target="_blank" rel="noopener noreferrer"
+                        class="text-sm font-semibold text-brand-600">Baca artikel →</a>
+                </article>
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="https://blog.mogodev.web.id" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-brand-200 text-brand-600 hover:bg-brand-50 font-medium transition-colors">
+                    <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#rss"></use></svg>
+                    Lihat semua publikasi
+                    <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#external-link"></use></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="scroll-mt-20 py-20 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Pertanyaan Umum</h2>
+                <p class="text-lg text-slate-600">Hal-hal yang sering ditanyakan sebelum bekerja sama dengan Mogodev.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-200 px-6">
+                <details class="group py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold text-slate-900 list-none marker:hidden">
+                        Apa saja layanan yang tersedia di Mogodev?
+                        <svg class="w-5 h-5 shrink-0 text-brand-600 group-open:rotate-180 transition-transform" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
+                    <p class="mt-3 text-slate-600 leading-relaxed">Kami menyediakan riset & pemasaran digital, jasa SEO, pengembangan teknologi dan website, konsultasi IT, serta dukungan dan pemeliharaan berkelanjutan.</p>
+                </details>
+                <details class="group py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold text-slate-900 list-none marker:hidden">
+                        Bagaimana cara berkonsultasi gratis?
+                        <svg class="w-5 h-5 shrink-0 text-brand-600 group-open:rotate-180 transition-transform" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
+                    <p class="mt-3 text-slate-600 leading-relaxed">Isi formulir di bagian <a href="#kontak" class="text-brand-600 hover:underline">Kontak</a> lalu kirim via WhatsApp atau email. Tim kami akan merespons sesuai kebutuhan Anda.</p>
+                </details>
+                <details class="group py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold text-slate-900 list-none marker:hidden">
+                        Apakah Mogodev adalah perusahaan resmi?
+                        <svg class="w-5 h-5 shrink-0 text-brand-600 group-open:rotate-180 transition-transform" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
+                    <p class="mt-3 text-slate-600 leading-relaxed">Ya. Mogodev dikelola oleh PT Mogodev Digital Indonesia dengan badan hukum AHU-013639.AH.01.30.Tahun 2022.</p>
+                </details>
+                <details class="group py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold text-slate-900 list-none marker:hidden">
+                        Di mana lokasi Mogodev?
+                        <svg class="w-5 h-5 shrink-0 text-brand-600 group-open:rotate-180 transition-transform" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
+                    <p class="mt-3 text-slate-600 leading-relaxed">Kami berbasis di Jakarta Pusat, Indonesia, dan melayani klien secara online maupun tatap muka.</p>
+                </details>
+                <details class="group py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-semibold text-slate-900 list-none marker:hidden">
+                        Di mana saya bisa membaca riset Mogodev?
+                        <svg class="w-5 h-5 shrink-0 text-brand-600 group-open:rotate-180 transition-transform" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
+                    <p class="mt-3 text-slate-600 leading-relaxed">Seluruh publikasi tersedia di <a href="https://blog.mogodev.web.id" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">blog.mogodev.web.id</a>. Ringkasan artikel terbaru juga ditampilkan di halaman ini.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -546,7 +715,7 @@
                     <div class="flex items-start gap-4">
                         <div
                             class="w-12 h-12 bg-brand-500/20 rounded-xl flex items-center justify-center text-white shrink-0">
-                            <i data-lucide="mail" class="w-6 h-6"></i>
+                            <svg class="w-6 h-6" aria-hidden="true"><use href="/icons/sprite.svg#mail"></use></svg>
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 mb-1">Email</p>
@@ -558,7 +727,7 @@
                     <div class="flex items-start gap-4">
                         <div
                             class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-white shrink-0">
-                            <i data-lucide="phone" class="w-6 h-6"></i>
+                            <svg class="w-6 h-6" aria-hidden="true"><use href="/icons/sprite.svg#phone"></use></svg>
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 mb-1">WhatsApp</p>
@@ -570,7 +739,7 @@
                     <div class="flex items-start gap-4">
                         <div
                             class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-white shrink-0">
-                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            <svg class="w-6 h-6" aria-hidden="true"><use href="/icons/sprite.svg#map-pin"></use></svg>
                         </div>
                         <div>
                             <p class="text-sm text-slate-400 mb-1">Legalitas & Lokasi</p>
@@ -599,8 +768,18 @@
                         </div>
                         <button type="button" onclick="kirimWhatsApp()"
                             class="w-full py-4 bg-green-800 hover:bg-green-700 text-white rounded-xl font-semibold flex items-center justify-center gap-2 transition-all">
-                            Kirim via WhatsApp <i data-lucide="send" class="w-4 h-4"></i>
+                            Kirim via WhatsApp <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#send"></use></svg>
                         </button>
+                        <button type="button" onclick="kirimEmail()"
+                            class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-medium flex items-center justify-center gap-2 transition-all border border-slate-700">
+                            <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#mail"></use></svg> Kirim via Email
+                        </button>
+                        <div id="form-status" class="hidden" role="status" aria-live="polite"></div>
+                        <div id="wa-fallback" class="hidden text-sm text-slate-300 bg-slate-800/60 rounded-xl p-4">
+                            Jendela WhatsApp tidak terbuka?
+                            <a href="https://wa.me/6281261089777" target="_blank" rel="noopener noreferrer"
+                                class="text-green-400 hover:underline font-medium">Klik di sini untuk melanjutkan</a>.
+                        </div>
                     </form>
                 </div>
 
@@ -624,6 +803,22 @@
 
             </div>
 
+            <!-- Langganan riset -->
+            <div class="max-w-xl mx-auto mb-12 text-center">
+                <h3 class="text-white font-semibold text-lg mb-2">Ikuti publikasi riset kami</h3>
+                <p class="text-sm text-slate-400 mb-4">Masukkan email Anda untuk menerima ringkasan riset terbaru Mogodev.</p>
+                <form onsubmit="event.preventDefault(); langgananRiset();" class="flex flex-col sm:flex-row gap-2 justify-center">
+                    <input id="newsletter-email" type="email" placeholder="Email Anda"
+                        class="w-full sm:w-80 px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 text-sm"
+                        required>
+                    <button type="submit"
+                        class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium text-sm transition-colors">
+                        Langganan
+                    </button>
+                </form>
+                <p id="newsletter-status" class="mt-2 text-xs" role="status" aria-live="polite"></p>
+            </div>
+
             <!-- Bottom Footer -->
             <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-slate-800">
                 <div class="text-slate-400 text-sm mb-4 md:mb-0">
@@ -632,11 +827,28 @@
 
                 <button onclick="window.scrollTo(0,0)" title="Kembali ke atas"
                     class="mt-4 md:mt-0 text-slate-400 hover:text-white flex items-center gap-2 text-sm transition-colors">
-                    To top <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    To top <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#arrow-up"></use></svg>
                 </button>
             </div>
         </div>
     </footer>
+
+    <!-- Sticky CTA untuk mobile -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-700 backdrop-blur p-3 flex items-center gap-3">
+        <a href="#kontak"
+            class="flex-1 text-center py-3 bg-brand-600 text-white rounded-xl text-sm font-semibold">Konsultasi Gratis</a>
+        <a href="https://wa.me/6281261089777" target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp"
+            class="flex items-center gap-2 px-4 py-3 bg-green-600 text-white rounded-xl text-sm font-semibold">
+            <svg class="w-4 h-4" aria-hidden="true"><use href="/icons/sprite.svg#message-circle"></use></svg>
+            WhatsApp
+        </a>
+    </div>
+
+    <!-- Floating WhatsApp untuk desktop -->
+    <a href="https://wa.me/6281261089777" target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp"
+        class="hidden lg:flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white items-center justify-center shadow-lg shadow-green-500/30 transition-transform hover:scale-105">
+        <svg class="w-7 h-7" aria-hidden="true"><use href="/icons/sprite.svg#message-circle"></use></svg>
+    </a>
 
 </body>
 

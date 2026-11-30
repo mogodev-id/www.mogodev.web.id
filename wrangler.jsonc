@@ -1,0 +1,13 @@
+{
+  "name": "mogodev",
+  "account_id": "fb2450b1ebd345c46434480d42bb5894",
+  "compatibility_date": "2026-06-19",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": false
+  }
+}

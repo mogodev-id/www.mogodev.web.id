@@ -44,3 +44,56 @@ body {
     border-radius: 50%;
     margin-right: 6px;
 }
+
+/* FAQ: sembunyikan marker default */
+details summary {
+    list-style: none;
+}
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Tema gelap: menimpa utilitas terang yang tidak punya varian dark: */
+html.dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+}
+html.dark [class~="bg-slate-50"] { background-color: #0b1120 !important; }
+html.dark [class~="bg-slate-100"] { background-color: #111827 !important; }
+html.dark [class~="bg-white"] { background-color: #111827 !important; }
+html.dark [class~="bg-white/90"] { background-color: rgba(17,24,39,0.9) !important; }
+html.dark [class~="bg-white/95"] { background-color: rgba(17,24,39,0.95) !important; }
+html.dark [class~="bg-brand-50"] { background-color: rgba(59,130,246,0.15) !important; }
+html.dark .bg-gradient-to-b {
+    background-image: none !important;
+    background-color: #0b1120 !important;
+}
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-slate-200"] { border-color: #1e293b !important; }
+html.dark [class~="text-slate-900"] { color: #f8fafc !important; }
+html.dark [class~="text-slate-600"] { color: #cbd5e1 !important; }
+html.dark [class~="text-slate-500"] { color: #94a3b8 !important; }
+html.dark [class~="text-brand-600"] { color: #60a5fa !important; }
+html.dark [class~="hover:text-brand-600"]:hover { color: #93c5fd !important; }
+html.dark [class~="hover:bg-slate-50"]:hover { background-color: #1e293b !important; }
+html.dark [class~="border-brand-200"] { border-color: #1e40af !important; }
+html.dark [class~="hover:bg-brand-50"]:hover { background-color: rgba(59,130,246,0.15) !important; }
+
+/* Pertahankan teks putih pada area gelap */
+html.dark section [class~="text-white"] { color: #ffffff !important; }
+
+/* Render lambat untuk section di bawah lipatan */
+#layanan, #riset, #klien, #faq, footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
+
+/* Hormati preferensi pengguna untuk animasi */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
